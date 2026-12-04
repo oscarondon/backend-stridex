@@ -1,0 +1,5 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<h1>¿Eliminar "{{ object }}"?</h1>
+<form method="post">{% csrf_token %}<button>Sí, eliminar</button> <a href="{{ volver }}">Cancelar</a></form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'tienda/base.html' %}
+{% load utils %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<form method="get"><input name="q" placeholder="Buscar por nombre" value="{{ request.GET.q }}"><button>Buscar</button></form>
+{% if puede_escribir %}<p><a href="{% url prefix|add:'_crear' %}">+ Nuevo</a></p>{% endif %}
+<table border="1" cellpadding="4">
+  <tr>{% for enc, campo in columnas %}<th>{{ enc }}</th>{% endfor %}{% if puede_escribir %}<th>Acciones</th>{% endif %}</tr>
+  {% for o in objetos %}
+  <tr>
+    {% for enc, campo in columnas %}<td>{{ o|valor:campo }}</td>{% endfor %}
+    {% if puede_escribir %}
+    <td><a href="{% url prefix|add:'_editar' o.pk %}">Editar</a> |
+        <a href="{% url prefix|add:'_eliminar' o.pk %}">Eliminar</a></td>
+    {% endif %}
+  </tr>
+  {% empty %}<tr><td colspan="9">Sin registros.</td></tr>{% endfor %}
+</table>
+{% endblock %}

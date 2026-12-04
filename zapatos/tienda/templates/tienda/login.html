@@ -1,0 +1,5 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<h1>Iniciar sesión</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Entrar</button></form>
+{% endblock %}

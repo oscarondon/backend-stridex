@@ -1,0 +1,11 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<h1>Nueva venta</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <h3>Productos</h3>
+  {{ formset.management_form }}
+  {% for f in formset %}<p>{{ f.producto_talla }} Cantidad: {{ f.cantidad }} {{ f.errors }}</p>{% endfor %}
+  <button>Registrar venta</button> <a href="{% url 'venta_lista' %}">Cancelar</a>
+</form>
+{% endblock %}

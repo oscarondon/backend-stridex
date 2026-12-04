@@ -1,0 +1,17 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<h1>Venta #{{ venta.pk }} ({{ venta.get_estado_display }})</h1>
+<p>Cliente: {{ venta.cliente }} | Vendedor: {{ venta.vendedor.username }} | Fecha: {{ venta.fecha }}</p>
+<table border="1" cellpadding="4">
+<tr><th>Producto</th><th>Talla</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr>
+{% for d in venta.detalles.all %}
+<tr><td>{{ d.producto_talla.producto }}</td><td>{{ d.producto_talla.talla }}</td><td>{{ d.cantidad }}</td>
+<td>{{ d.precio_unitario }}</td><td>{{ d.subtotal }}</td></tr>
+{% endfor %}
+</table>
+<h3>Total: {{ venta.total }}</h3>
+{% if venta.estado == 'activa' %}
+<form method="post" action="{% url 'venta_anular' venta.pk %}">{% csrf_token %}<button>Anular venta</button></form>
+{% endif %}
+<p><a href="{% url 'venta_lista' %}">Volver</a></p>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'tienda/base.html' %}
+{% block contenido %}
+<h1>Panel de {{ user.get_rol_display }}</h1>
+<ul>
+{% if user.rol == 'admin' %}
+  <li><a href="{% url 'usuarios_lista' %}">Usuarios</a></li>
+  <li><a href="{% url 'pedidos_lista' %}">Pedidos</a></li>
+{% endif %}
+{% if user.rol == 'admin' or user.rol == 'vendedor' %}
+  <li><a href="{% url 'categorias_lista' %}">Categorías</a></li>
+  <li><a href="{% url 'productos_lista' %}">Productos</a></li>
+  <li><a href="{% url 'inventario_lista' %}">Inventario</a></li>
+  <li><a href="{% url 'clientes_lista' %}">Clientes</a></li>
+  <li><a href="{% url 'venta_lista' %}">Ventas</a></li>
+{% else %}
+  <li>Los clientes usan el catálogo público (pendiente).</li>
+{% endif %}
+</ul>
+{% endblock %}
